@@ -29,12 +29,9 @@ fn job_is_stop(api: &str, job: &str) -> Result<bool, String> {
     Ok(BILLING_MESSAGE.is_match(&messages))
 }
 
-/// pr-state.sh reads a failed check's id as a job id. A read error counts as billed, so the task stops (fail closed).
-pub fn check_billed(api: &str, check_id: &str) -> bool {
-    job_is_stop(api, check_id).unwrap_or_else(|e| {
-        eprintln!("{e}");
-        true
-    })
+/// pr-state.sh reads a failed check's id as a job id. A read error gives no task.
+pub fn check_billed(api: &str, check_id: &str) -> Result<bool, String> {
+    job_is_stop(api, check_id)
 }
 
 /// True when every pull request run of the head stopped for billing, and at least one did.
