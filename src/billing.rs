@@ -29,11 +29,11 @@ fn job_is_stop(api: &str, job: &str) -> Result<bool, String> {
     Ok(BILLING_MESSAGE.is_match(&messages))
 }
 
-/// pr-state.sh reads a failed check's id as a job id. A read error counts as no stop, as in the shell.
+/// pr-state.sh reads a failed check's id as a job id. A read error counts as billed, so the task stops (fail closed).
 pub fn check_billed(api: &str, check_id: &str) -> bool {
     job_is_stop(api, check_id).unwrap_or_else(|e| {
         eprintln!("{e}");
-        false
+        true
     })
 }
 
