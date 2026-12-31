@@ -1,0 +1,11 @@
+[package]
+name = "pr-next-task-getter"
+version = "0.1.0"
+edition = "2024"
+description = "Print the next task and the review state of one GitHub pull request for rein pr-handling"
+license = "PolyForm-Shield-1.0.0"
+repository = "https://github.com/rein-pdm/pr-next-task-getter"
+
+[dependencies]
+regex = "1"
+serde_json = "1.0.158"
