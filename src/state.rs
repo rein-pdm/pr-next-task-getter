@@ -260,7 +260,7 @@ pub fn run(pr: &Pr, arg: &str) -> Result<String, String> {
     let mut billed_checks = false;
     let mut real_checks = false;
     for (id, slug) in &failed {
-        if slug == "github-actions" && billing::check_billed(&api, id) {
+        if slug == "github-actions" && billing::check_billed(&api, id)? {
             billed_checks = true;
         } else {
             real_checks = true;
